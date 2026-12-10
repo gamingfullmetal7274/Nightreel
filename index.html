@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0b13"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Nightreel — your watch queue</title>
+<style>
+:root{--bg:#07070d;--p:#12121e;--l:#262638;--t:#f4f1ff;--m:#9b97b0;--a:#c3a6ff;--k:#ff8fc0;--g:#f5c978}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#2d1d4d 0,transparent 60%),radial-gradient(700px 400px at -10% 10%,#1b2a4a 0,transparent 55%),var(--bg);background-attachment:fixed;color:var(--t);font:15px/1.4 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.w{max-width:1200px;margin:auto;padding:16px 14px 96px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.lg{display:flex;align-items:center;gap:11px}.lo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#c3a6ff,#ff8fc0);display:grid;place-items:center;color:#150f22;font-weight:900;font-size:20px;box-shadow:0 8px 28px #c3a6ff44}
+h1{font-size:20px;margin:0;letter-spacing:3px;font-weight:800}h1 small{display:block;font-size:9px;color:var(--m);letter-spacing:2.4px;font-weight:500;margin-top:2px}
+button,input,select{font:inherit;color:var(--t)}.b{background:#1b1a2c;border:1px solid var(--l);border-radius:12px;padding:9px 13px;cursor:pointer;transition:.15s}.b:hover{border-color:var(--a)}.b:active{transform:scale(.97)}
+.b.pr{background:linear-gradient(120deg,#c3a6ff,#ff9ec9);color:#171222;border:0;font-weight:750}
+#pb{height:3px;background:linear-gradient(90deg,#c3a6ff,#ff8fc0);width:0;border-radius:3px;transition:width .3s;margin-bottom:10px}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}.st div{background:#12121ecc;backdrop-filter:blur(8px);border:1px solid var(--l);border-radius:14px;padding:10px 6px;text-align:center}.st b{font-size:21px;display:block}.st span{font-size:9px;color:var(--m);letter-spacing:1.2px}
+.hero{display:flex;gap:16px;align-items:center;padding:16px;border:1px solid #4a3d66;border-radius:22px;background:linear-gradient(110deg,#251c3acc,#13132080);margin-bottom:16px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-70px;top:-120px;width:280px;height:280px;border-radius:50%;background:radial-gradient(#c3a6ff44,transparent 70%);pointer-events:none}
+.hero .po{width:105px;flex-shrink:0;box-shadow:0 12px 30px #0008}.ey{color:var(--k);font-size:10px;font-weight:800;letter-spacing:2.2px}.hero h2{margin:4px 0 2px;font-size:clamp(20px,4vw,30px);line-height:1.1}.hero p{margin:0 0 12px;color:var(--m);font-size:13px}
+.sec{font-size:11px;letter-spacing:2.2px;color:var(--m);margin:18px 2px 9px;text-transform:uppercase;font-weight:700}.sec.dy{color:var(--k)}
+.bar{display:flex;gap:8px;margin-bottom:10px}.bar input,.bar select,.f input,.f select{background:#0f0f1a;border:1px solid var(--l);border-radius:12px;padding:11px;min-width:0;outline:0}.bar input:focus,.f input:focus,.f select:focus{border-color:var(--a)}.bar input{flex:1}
+.chips{display:flex;gap:7px;overflow:auto;margin-bottom:12px;scrollbar-width:none}.chip{white-space:nowrap;border:1px solid var(--l);background:var(--p);border-radius:20px;padding:6px 13px;cursor:pointer;font-size:13px;transition:.15s}.chip.on{background:var(--a);color:#171222;border-color:var(--a);font-weight:700}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:15px}.row1{display:flex;gap:13px;overflow:auto;padding-bottom:6px;scrollbar-width:none}.row1 .tile{width:118px;flex-shrink:0}
+.tile{cursor:pointer;min-width:0}.pw{position:relative;border-radius:14px;transition:transform .2s}.tile:hover .pw{transform:translateY(-4px)}
+.po{aspect-ratio:2/3;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(145deg,var(--c1),var(--c2));border:1px solid #ffffff1c;display:flex;align-items:flex-end;padding:10px;font-weight:800;font-size:13px;text-transform:uppercase;box-shadow:0 8px 20px #0006}
+.po:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0009,transparent 45%);pointer-events:none}
+.po img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.po .ty{position:absolute;top:8px;left:8px;font-size:8px;background:#000b;border-radius:10px;padding:3px 7px;letter-spacing:1px;z-index:2}
+.pl{position:absolute;right:8px;bottom:8px;width:38px;height:38px;border-radius:50%;border:0;background:linear-gradient(135deg,#c3a6ff,#ff9ec9);color:#171222;font-size:15px;cursor:pointer;z-index:3;box-shadow:0 6px 16px #0008;transition:.15s}.pl:active{transform:scale(.9)}
+.dot{position:absolute;top:9px;right:9px;width:10px;height:10px;border-radius:50%;z-index:2;border:2px solid #0008;background:#666}.dot.w1{background:#f5c978}.dot.c1{background:#6ee7a0}.dot.d1{background:#f87171}
+.tile h3{font-size:13px;margin:8px 2px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile small{color:var(--m);font-size:11px;margin-left:2px}.tile small i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin-right:5px}
+.mb{position:fixed;inset:0;background:#04040aea;backdrop-filter:blur(6px);display:none;place-items:center;padding:14px;z-index:20}.mb.on{display:grid}
+.md{width:min(580px,100%);max-height:92vh;overflow:auto;background:#161624;border:1px solid #4a3d66;border-radius:22px;padding:18px;animation:up .22s ease}@keyframes up{from{transform:translateY(24px);opacity:0}}
+.top{display:flex;gap:14px}.top .po{width:112px;flex-shrink:0}.f{display:flex;flex-direction:column;gap:4px;margin:9px 0}.f label{font-size:11px;color:var(--m)}.f input,.f select{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.mu{color:var(--m);font-size:11px;letter-spacing:1.6px}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;display:flex;gap:4px;background:#14141fe6;backdrop-filter:blur(14px);border:1px solid var(--l);border-radius:20px;padding:5px;z-index:10;box-shadow:0 12px 40px #000a}
+.nav button{background:none;border:0;border-radius:15px;padding:10px 20px;color:var(--m);cursor:pointer;font-weight:600}.nav .on{background:linear-gradient(120deg,#c3a6ff,#ff9ec9);color:#171222}
+#to{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#2a2440;border:1px solid #65577b;padding:10px 15px;border-radius:12px;display:none;z-index:30;max-width:90%;text-align:center}
+@media(max-width:560px){.g{grid-template-columns:repeat(3,1fr);gap:10px}.tile h3{font-size:11px}.hero .po{width:88px}.top .po{width:92px}.md{align-self:end;border-radius:22px 22px 0 0;max-height:94vh}.mb{padding:0}.pl{width:32px;height:32px;font-size:12px}header .b{padding:8px 10px;font-size:13px}}
+</style></head><body><div class="w">
+<header><div class="lg"><div class="lo">N</div><h1>NIGHTREEL<small>YOUR WATCH QUEUE</small></h1></div><div class="row" style="margin:0"><button class="b" id="pick">🎲 Pick for me</button><button class="b" id="fp">🖼 Posters</button><button class="b" id="exp">Backup</button><button class="b" id="imp">Import</button><button class="b pr" id="add">＋ Add title</button><input type="file" id="file" accept="application/json" hidden></div></header>
+<div id="pb"></div><div class="st"><div><b id="s1"></b><span>TOTAL</span></div><div><b id="s2"></b><span>TO WATCH</span></div><div><b id="s3"></b><span>WATCHING</span></div><div><b id="s4"></b><span>DONE</span></div></div>
+
+<div id="v"></div></div><div class="nav"><button class="on" data-t="lib">🎬 Library</button><button data-t="ani">🌸 Anime week</button></div>
+<div class="mb" id="mb"><div class="md" id="md"></div></div><div id="to"></div>
+<script>
+const SEED=[
+["Hotstar","Series","The Hunting Party|Will Trent|True Detective|Grosse Pointe Garden Society|Peacemaker|The Turkish Detective|Devil in Disguise|Lokah Chapter 1*|The Outsider|The Darkness|His Dark Materials|MacGyver|Tracker|The Capture|Lanterns|Furious|Ponies|Black Phone 2*|Student of the Year After Dark|Poker Face"],
+["Apple TV","Series","Lucky|The Afterparty|Servant|Suspicion|Black Bird|Nocturne|12.12.12|Last Seen|Mayday*|The Instigators*|The Gorge*|Unconditional|Widow's Bay|The Hunt|You Would Do It Too|The Last Frontier|Sugar|Cape Fear|Echo Valley*|Drops of God|Your Friends & Neighbors|Hijack|Tehran|The Last Thing He Told Me|Pluribus|Shining Girls|Wolfs*|Where's Wanda|Slow Horses|Smoke|Dark Matter|Silo|Foundation|Invasion|Bad Monkey|Dope Thief|Criminal Record|Down Cemetery Road"],
+["Netflix","Series","The Boroughs|Titans|Human Vapor|I Will Find You|Outer Banks|The Irregulars|Black Doves|Lupin"],
+["Prime Video","Series","Blade Runner 2099|Steal|Fallout|Special Ops: Lioness|From|Reacher"]];
+const AN=[["Completed","Black Torch|The Outcast|Recommendations from Iwamoto-senpai|Fate/strange Fake|Liar Game|Petals of Reincarnation|Mission: Yozakura Family"],
+["Monday","Psyren"],["Tuesday","The Laid-Off Cheat Granting Mage|Super Psychic Policeman Chojo"],["Wednesday","Sasaki and Peeps S2|The Detective Is Already Dead S2|A Returner's Magic Should Be Special S2"],
+["Thursday","Iceblade Sorcerer Shall Rule the World S2|The Ramparts on Ice S2"],["Friday","A Certain Dark Item|Dreamland"],["Saturday","Ranma 1/2|Horror Collector|The Vermilion Mask"],
+["Sunday","Full Clearing Another World Under a Goddess|Hotel Inhumans S2|Reborn as a Space Mercenary"]];
+function seed(){const o=[];SEED.forEach(([pl,ty,s])=>s.split("|").forEach(t=>{const m=t.endsWith("*");o.push({t:m?t.slice(0,-1):t,type:m?"Movie":ty,pl,st:"Plan to Watch",day:"",poster:"",link:""})}));
+AN.forEach(([d,s])=>s.split("|").forEach(t=>o.push({t,type:"Anime",pl:"Crunchyroll",st:"Plan to Watch",day:d,poster:"",link:""})));return o}
+let D=(()=>{try{const d=JSON.parse(localStorage.getItem("wv2"));if(Array.isArray(d))return d}catch(e){}return seed()})();
+let tab="lib",fl="All",q="",sf="All";
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{localStorage.setItem("wv2",JSON.stringify(D));$("s1").textContent=D.length;$("s2").textContent=D.filter(x=>x.st=="Plan to Watch").length;$("s3").textContent=D.filter(x=>x.st=="Watching").length;$("s4").textContent=D.filter(x=>x.st=="Completed").length};
+function toast(s){const t=$("to");t.textContent=s;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2800)}
+const PAL=[["#35265f","#a34d85"],["#173d55","#5e8b9d"],["#502a35","#bd6b61"],["#273b32","#7b9a69"],["#3e3159","#7762a8"],["#4b3824","#b58a50"]];
+const hs=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,0);
+function po(x){const p=PAL[Math.abs(hs(x.t))%PAL.length];return `<div class="po" style="--c1:${p[0]};--c2:${p[1]}">${x.poster?`<img src="${esc(x.poster)}" loading="lazy" onerror="this.remove()">`:esc(x.t)}<span class="ty">${x.type}</span></div>`}
+const AC={"Hotstar":"#3b8cf0","Apple TV":"#d6d6e0","Netflix":"#e50914","Prime Video":"#00a8e1","Anime":"#ff8a3d"};
+const stc=x=>x.st=="Watching"?"w1":x.st=="Completed"?"c1":x.st=="Dropped"?"d1":"";
+const tile=i=>{const x=D[i],g=x.type=="Anime"?"Anime":x.pl;return `<div class="tile" data-i="${i}" style="--ac:${AC[g]||"#9b97b0"}"><div class="pw">${po(x)}<i class="dot ${stc(x)}"></i><button class="pl" data-p="${i}" aria-label="Play">▶</button></div><h3>${esc(x.t)}</h3><small><i></i>${esc(x.type=="Anime"?(x.day||"Finished airing"):x.pl)}</small></div>`};
+let hero=-1;
+const grp=x=>x.type=="Anime"?"Anime":x.pl;
+function render(){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));
+if(tab=="lib"){const cats=["All",...new Set(D.map(grp))];const L=D.map((x,i)=>i).filter(i=>{const x=D[i];return (fl=="All"||grp(x)==fl)&&(sf=="All"||x.st==sf)&&x.t.toLowerCase().includes(q.toLowerCase())});
+if(hero<0||!D[hero]||D[hero].st!="Plan to Watch"){const P=D.map((x,i)=>i).filter(i=>D[i].st=="Plan to Watch");hero=P.length?P[Math.floor(Math.random()*P.length)]:-1}
+const home=fl=="All"&&!q&&sf=="All",W=D.map((x,i)=>i).filter(i=>D[i].st=="Watching");
+const H=home&&hero>=0?`<div class="hero"><div>${po(D[hero])}</div><div style="min-width:0"><div class="ey">TONIGHT'S PICK</div><h2>${esc(D[hero].t)}</h2><p>${esc(D[hero].type)} · ${esc(D[hero].type=="Anime"?"Crunchyroll":D[hero].pl)}</p><div class="row" style="margin:0"><button class="b pr" id="hp">▶ Play now</button><button class="b" id="hs">Shuffle</button></div></div></div>`:"";
+const C=home&&W.length?`<div class="sec">Continue watching</div><div class="row1">${W.map(tile).join("")}</div>`:"";
+$("v").innerHTML=H+C+(home?'<div class="sec">All titles</div>':"")+`<div class="bar"><input id="q" placeholder="Search…" value="${esc(q)}"><select id="sf">${["All","Plan to Watch","Watching","Completed","On Hold","Dropped"].map(s=>`<option ${s==sf?"selected":""}>${s}</option>`)}</select></div><div class="chips">${cats.map(c=>`<span class="chip ${c==fl?"on":""}" data-c="${esc(c)}">${esc(c)}</span>`).join("")}</div><div class="g">${L.map(tile).join("")||'<p class="mu">Nothing here.</p>'}</div>`;
+$("hp")&&($("hp").onclick=()=>play(D[hero]));$("hs")&&($("hs").onclick=()=>{hero=-1;render()});$("q").oninput=e=>{q=e.target.value;const p=e.target.selectionStart;render();$("q").focus();$("q").setSelectionRange(p,p)};$("sf").onchange=e=>{sf=e.target.value;render()};
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{fl=c.dataset.c;render()})}
+else{const A=D.map((x,i)=>i).filter(i=>D[i].type=="Anime");const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday","Completed"];
+$("v").innerHTML=days.map(d=>{const L=A.filter(i=>(D[i].day||"Completed")==d);return L.length?`<div class="sec dy">${d=="Completed"?"Season finished airing — still to watch":d+" · airing"}</div><div class="g">${L.map(tile).join("")}</div>`:""}).join("")||'<p class="mu">No anime yet.</p>'}
+document.querySelectorAll(".tile").forEach(t=>t.onclick=()=>openM(+t.dataset.i));document.querySelectorAll(".pl").forEach(b=>b.onclick=e=>{e.stopPropagation();play(D[+b.dataset.p])})}
+function target(x){const q=encodeURIComponent(x.t),p=x.pl.toLowerCase();
+if(x.link){try{const u=new URL(x.link),h=u.hostname;return{url:u.href,host:u.host,path:u.pathname+u.search+u.hash,pkg:/netflix/.test(h)?"com.netflix.mediaclient":/primevideo|amazon/.test(h)?"com.amazon.avod.thirdpartyclient":/apple/.test(h)?"com.apple.atve.androidtv.appletv":/hotstar/.test(h)?"in.startv.hotstar":/crunchyroll/.test(h)?"com.crunchyroll.crunchyroid":"",direct:1}}catch(e){}}
+const T=(u,h,pk)=>({url:"https://"+h+u,host:h,path:u,pkg:pk});
+if(p.includes("netflix"))return T("/search?q="+q,"www.netflix.com","com.netflix.mediaclient");
+if(p.includes("prime")||p.includes("amazon"))return T("/search/ref=atv_nb_sr?phrase="+q,"www.primevideo.com","com.amazon.avod.thirdpartyclient");
+if(p.includes("apple"))return T("/search?term="+q,"tv.apple.com","com.apple.atve.androidtv.appletv");
+if(p.includes("hotstar"))return T("/in","www.hotstar.com","in.startv.hotstar");
+if(p.includes("crunchy")||x.type=="Anime")return T("/search?q="+q,"www.crunchyroll.com","com.crunchyroll.crunchyroid");
+return T("/search?q="+encodeURIComponent(x.t+" watch online"),"www.google.com","")}
+async function play(x){const t=target(x);if(!t.direct){let ok=false;try{await navigator.clipboard.writeText(x.t);ok=true}catch(e){}toast(ok?`"${x.t}" copied — paste it in the app's search bar`:"Paste a direct title link to land on the series page");await new Promise(r=>setTimeout(r,900))}
+if(/Android/i.test(navigator.userAgent)&&t.pkg)location.href=`intent://${t.host}${t.path}#Intent;scheme=https;package=${t.pkg};S.browser_fallback_url=${encodeURIComponent(t.url)};end`;else window.open(t.url,"_blank","noopener")}
+const jg=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
+const SRC={tv:async t=>{const j=await jg("https://api.tvmaze.com/singlesearch/shows?q="+encodeURIComponent(t));return j.image&&(j.image.original||j.image.medium)},
+mv:async t=>{const j=await jg("https://itunes.apple.com/search?media=movie&limit=1&term="+encodeURIComponent(t));const a=j.results[0]&&j.results[0].artworkUrl100;return a&&a.replace("100x100bb","600x600bb")},
+an:async t=>{const j=await jg("https://api.jikan.moe/v4/anime?limit=1&q="+encodeURIComponent(t));return j.data[0]&&j.data[0].images.jpg.large_image_url}};
+async function findPoster(x){const o=x.type=="Anime"?["an","tv"]:x.type=="Movie"?["mv","tv"]:["tv","mv"];const t=x.t.replace(/ S\d$/,"");let net=0;for(const k of o){try{const u=await SRC[k](t);if(u)return u.replace(/^http:/,"https:")}catch(e){if(e instanceof TypeError)net++}}return net==o.length?null:""}
+let busy=false;async function fillPosters(){if(busy)return;busy=true;let n=0,tot=D.filter(x=>!x.poster&&!x.nf).length,dn=0;for(const x of D){if(x.poster||x.nf)continue;$("pb").style.width=(100*dn++/tot)+"%";const u=await findPoster(x);if(u===null){toast("Can't reach the poster servers. Open this file in Chrome (not inside the Claude viewer) with internet on, then tap 🖼 Posters.");break}if(u){x.poster=u;n++}else x.nf=1;save();if(tab&&!$("mb").classList.contains("on"))render();await new Promise(r=>setTimeout(r,350))}busy=false;$("pb").style.width="0";if(n)toast(n+" posters found")}
+function openM(i){const nw=i<0,x=nw?{t:"",type:"Series",pl:"Netflix",st:"Plan to Watch",day:"",poster:"",link:""}:D[i];
+$("md").innerHTML=`<div class="top">${nw?"":po(x)}<div style="flex:1;min-width:0"><div class="mu">${nw?"ADD A TITLE":"TITLE DETAILS"}</div><div class="f"><label>Title</label><input id="mt" value="${esc(x.t)}" placeholder="Any show, movie or anime"></div>${nw?"":`<button class="b pr" id="mp" style="width:100%">▶ Play</button>`}</div></div>
+<div class="row"><div class="f" style="flex:1"><label>Type</label><select id="my">${["Series","Movie","Anime"].map(v=>`<option ${v==x.type?"selected":""}>${v}</option>`)}</select></div><div class="f" style="flex:1"><label>Platform</label><input id="ml" list="pls" value="${esc(x.pl)}"><datalist id="pls"><option>Netflix<option>Hotstar<option>Apple TV<option>Prime Video<option>Crunchyroll</datalist></div></div>
+<div class="row"><div class="f" style="flex:1"><label>Status</label><select id="ms">${["Plan to Watch","Watching","Completed","On Hold","Dropped"].map(v=>`<option ${v==x.st?"selected":""}>${v}</option>`)}</select></div><div class="f" style="flex:1"><label>Anime airing day</label><select id="md2">${["","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map(v=>`<option value="${v}" ${v==x.day?"selected":""}>${v||"Finished airing / n.a."}</option>`)}</select></div></div>
+<div class="f"><label>Direct title link (in the app: Share → Copy link) — Play then lands on the series page</label><input id="mk" placeholder="https://…" value="${esc(x.link)}"></div>
+<div class="f"><label>Poster image link (optional, auto-filled)</label><input id="mi" placeholder="https://…" value="${esc(x.poster)}"></div>
+<div class="row"><button class="b pr" id="msv">Save</button>${nw?"":`<button class="b" id="mfp">Find poster again</button><button class="b" id="mdl">Delete</button>`}<button class="b" id="mcl">Close</button></div>`;
+$("mb").classList.add("on");const get=()=>({t:$("mt").value.trim(),type:$("my").value,pl:$("ml").value.trim()||"Other",st:$("ms").value,day:$("md2").value,link:$("mk").value.trim(),poster:$("mi").value.trim()});
+$("mcl").onclick=()=>$("mb").classList.remove("on");
+if(!nw){$("mp").onclick=()=>play({...x,...get()});$("mdl").onclick=()=>{if(confirm("Delete this title?")){D.splice(i,1);save();$("mb").classList.remove("on");render()}};
+$("mfp").onclick=async()=>{const g={...x,...get()};toast("Searching…");const u=await findPoster(g);if(u){$("mi").value=u;toast("Poster found — press Save")}else toast("No poster found — paste an image link instead")}}
+$("msv").onclick=()=>{const g=get();if(!g.t){toast("Enter a title");return}if(g.type=="Anime"&&!g.day)g.day="";
+if(nw){D.unshift(g);if(!g.poster)fillPosters()}else{const o=D[i];if(o.t!=g.t||o.type!=g.type)delete o.nf;Object.assign(o,g);if(!o.poster)fillPosters()}save();$("mb").classList.remove("on");render();toast("Saved")}}
+$("mb").onclick=e=>{if(e.target.id=="mb")$("mb").classList.remove("on")};$("add").onclick=()=>openM(-1);
+$("pick").onclick=()=>{const L=D.map((x,i)=>i).filter(i=>D[i].st=="Plan to Watch"&&(fl=="All"||grp(D[i])==fl));if(!L.length){toast("Nothing left to pick");return}openM(L[Math.floor(Math.random()*L.length)])};
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+$("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:"application/json"}));a.download="nightreel-backup.json";a.click()};
+$("imp").onclick=()=>$("file").click();$("file").onchange=e=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;D=d;save();render();fillPosters()}catch(x){toast("Invalid backup")}};r.readAsText(e.target.files[0])};
+$("fp").onclick=()=>{D.forEach(x=>delete x.nf);save();toast("Fetching posters…");fillPosters()};
+if(!D.some(x=>x.poster))D.forEach(x=>delete x.nf);
+save();render();fillPosters();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
