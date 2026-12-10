@@ -36,7 +36,7 @@ button,input,select{font:inherit;color:var(--t)}.b{background:#1b1a2c;border:1px
 @media(max-width:560px){.g{grid-template-columns:repeat(3,1fr);gap:10px}.tile h3{font-size:11px}.hero .po{width:88px}.top .po{width:92px}.md{align-self:end;border-radius:22px 22px 0 0;max-height:94vh}.mb{padding:0}.pl{width:32px;height:32px;font-size:12px}header .b{padding:8px 10px;font-size:13px}}
 </style></head><body><div class="w">
 <header><div class="lg"><div class="lo">N</div><h1>NIGHTREEL<small>YOUR WATCH QUEUE</small></h1></div><div class="row" style="margin:0"><button class="b" id="pick">🎲 Pick for me</button><button class="b" id="fp">🖼 Posters</button><button class="b" id="exp">📤 Share</button><button class="b" id="imp">Import</button><button class="b pr" id="add">＋ Add title</button><input type="file" id="file" accept=".html,.json,text/html,application/json" hidden></div></header>
-<div id="pb"></div><div class="st"><div><b id="s1"></b><span>TOTAL</span></div><div><b id="s2"></b><span>TO WATCH</span></div><div><b id="s3"></b><span>WATCHING</span></div><div><b id="s4"></b><span>DONE</span></div></div>
+<div id="pb"></div><div id="bk" class="mu" style="margin:0 2px 10px;letter-spacing:.4px;font-size:12px"></div><div class="st"><div><b id="s1"></b><span>TOTAL</span></div><div><b id="s2"></b><span>TO WATCH</span></div><div><b id="s3"></b><span>WATCHING</span></div><div><b id="s4"></b><span>DONE</span></div></div>
 
 <div id="v"></div></div><div class="nav"><button class="on" data-t="lib">🎬 Library</button><button data-t="ani">🌸 Anime week</button></div>
 <div class="mb" id="mb"><div class="md" id="md"></div></div><div id="to"></div>
@@ -117,13 +117,16 @@ const j=JSON.stringify({id:Date.now(),d:D}).replace(/</g,"\\u003c");
 let h=PRISTINE.replace(new RegExp("<scr"+"ipt id=\"snap\"[\\s\\S]*?<\\/scr"+"ipt>\\s*"),"");
 h=h.replace("<script>",()=>'<scr'+'ipt id="snap" type="application/json">'+j+'<\/script>\n<script>');
 const name="Nightreel-"+new Date().toISOString().slice(0,10)+".html",file=new File([h],name,{type:"text/html"});
-try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Nightreel"});return}}catch(e){if(e&&e.name=="AbortError")return}
-const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;a.click();toast("Saved "+name+" — send it to any device and open it")}
+try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Nightreel"});markBk();return}}catch(e){if(e&&e.name=="AbortError")return}
+const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;a.click();markBk();toast("Saved "+name+" — send it to any device and open it")}
+function markBk(){localStorage.setItem("wv2bk",String(Date.now()));showBk()}
+function showBk(){const t=+localStorage.getItem("wv2bk"),e=$("bk");if(!t){e.textContent="⚠ Not backed up yet — tap 📤 Share to save a copy";e.style.color="#f5c978";return}const d=Math.floor((Date.now()-t)/864e5);e.textContent="Last backed up: "+new Date(t).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})+(d<1?" (today)":d==1?" (yesterday)":" ("+d+" days ago)");e.style.color=d>7?"#f5c978":""}
 $("exp").onclick=shareFile;
 $("imp").onclick=()=>$("file").click();$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{let d;const m=r.result.match(new RegExp("<scr"+"ipt id=\"snap\" type=\"application/json\">([\\s\\S]*?)<\\/scr"+"ipt>"));d=m?JSON.parse(m[1]).d:JSON.parse(r.result);if(!Array.isArray(d))throw 0;D=d;save();render();fillPosters();toast(d.length+" titles imported")}catch(x){toast("That file has no Nightreel list in it")}};r.readAsText(f)};
 $("fp").onclick=()=>{D.forEach(x=>delete x.nf);save();toast("Fetching posters…");fillPosters()};
 if(!D.some(x=>x.poster))D.forEach(x=>delete x.nf);
 (function(){const el=document.getElementById("snap");if(!el)return;try{const s=JSON.parse(el.textContent);if(localStorage.getItem("wv2snap")===String(s.id))return;if(confirm("This file carries a Nightreel list ("+s.d.length+" titles, saved "+new Date(s.id).toLocaleDateString()+"). Load it on this device? It replaces the current list."))D=s.d;localStorage.setItem("wv2snap",String(s.id))}catch(e){}})();
+showBk();
 save();render();fillPosters();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
