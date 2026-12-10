@@ -35,12 +35,13 @@ button,input,select{font:inherit;color:var(--t)}.b{background:#1b1a2c;border:1px
 #to{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#2a2440;border:1px solid #65577b;padding:10px 15px;border-radius:12px;display:none;z-index:30;max-width:90%;text-align:center}
 @media(max-width:560px){.g{grid-template-columns:repeat(3,1fr);gap:10px}.tile h3{font-size:11px}.hero .po{width:88px}.top .po{width:92px}.md{align-self:end;border-radius:22px 22px 0 0;max-height:94vh}.mb{padding:0}.pl{width:32px;height:32px;font-size:12px}header .b{padding:8px 10px;font-size:13px}}
 </style></head><body><div class="w">
-<header><div class="lg"><div class="lo">N</div><h1>NIGHTREEL<small>YOUR WATCH QUEUE</small></h1></div><div class="row" style="margin:0"><button class="b" id="pick">🎲 Pick for me</button><button class="b" id="fp">🖼 Posters</button><button class="b" id="exp">Backup</button><button class="b" id="imp">Import</button><button class="b pr" id="add">＋ Add title</button><input type="file" id="file" accept="application/json" hidden></div></header>
+<header><div class="lg"><div class="lo">N</div><h1>NIGHTREEL<small>YOUR WATCH QUEUE</small></h1></div><div class="row" style="margin:0"><button class="b" id="pick">🎲 Pick for me</button><button class="b" id="fp">🖼 Posters</button><button class="b" id="exp">📤 Share</button><button class="b" id="imp">Import</button><button class="b pr" id="add">＋ Add title</button><input type="file" id="file" accept=".html,.json,text/html,application/json" hidden></div></header>
 <div id="pb"></div><div class="st"><div><b id="s1"></b><span>TOTAL</span></div><div><b id="s2"></b><span>TO WATCH</span></div><div><b id="s3"></b><span>WATCHING</span></div><div><b id="s4"></b><span>DONE</span></div></div>
 
 <div id="v"></div></div><div class="nav"><button class="on" data-t="lib">🎬 Library</button><button data-t="ani">🌸 Anime week</button></div>
 <div class="mb" id="mb"><div class="md" id="md"></div></div><div id="to"></div>
 <script>
+const PRISTINE="<!doctype html>\n"+document.documentElement.outerHTML;
 const SEED=[
 ["Hotstar","Series","The Hunting Party|Will Trent|True Detective|Grosse Pointe Garden Society|Peacemaker|The Turkish Detective|Devil in Disguise|Lokah Chapter 1*|The Outsider|The Darkness|His Dark Materials|MacGyver|Tracker|The Capture|Lanterns|Furious|Ponies|Black Phone 2*|Student of the Year After Dark|Poker Face"],
 ["Apple TV","Series","Lucky|The Afterparty|Servant|Suspicion|Black Bird|Nocturne|12.12.12|Last Seen|Mayday*|The Instigators*|The Gorge*|Unconditional|Widow's Bay|The Hunt|You Would Do It Too|The Last Frontier|Sugar|Cape Fear|Echo Valley*|Drops of God|Your Friends & Neighbors|Hijack|Tehran|The Last Thing He Told Me|Pluribus|Shining Girls|Wolfs*|Where's Wanda|Slow Horses|Smoke|Dark Matter|Silo|Foundation|Invasion|Bad Monkey|Dope Thief|Criminal Record|Down Cemetery Road"],
@@ -99,9 +100,10 @@ $("md").innerHTML=`<div class="top">${nw?"":po(x)}<div style="flex:1;min-width:0
 <div class="row"><div class="f" style="flex:1"><label>Type</label><select id="my">${["Series","Movie","Anime"].map(v=>`<option ${v==x.type?"selected":""}>${v}</option>`)}</select></div><div class="f" style="flex:1"><label>Platform</label><input id="ml" list="pls" value="${esc(x.pl)}"><datalist id="pls"><option>Netflix<option>Hotstar<option>Apple TV<option>Prime Video<option>Crunchyroll</datalist></div></div>
 <div class="row"><div class="f" style="flex:1"><label>Status</label><select id="ms">${["Plan to Watch","Watching","Completed","On Hold","Dropped"].map(v=>`<option ${v==x.st?"selected":""}>${v}</option>`)}</select></div><div class="f" style="flex:1"><label>Anime airing day</label><select id="md2">${["","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map(v=>`<option value="${v}" ${v==x.day?"selected":""}>${v||"Finished airing / n.a."}</option>`)}</select></div></div>
 <div class="f"><label>Direct title link (in the app: Share → Copy link) — Play then lands on the series page</label><input id="mk" placeholder="https://…" value="${esc(x.link)}"></div>
-<div class="f"><label>Poster image link (optional, auto-filled)</label><input id="mi" placeholder="https://…" value="${esc(x.poster)}"></div>
+<div class="f"><label>Poster image — paste a link or upload from your phone</label><input id="mi" placeholder="https://…" value="${x.poster&&x.poster.startsWith("data:")?"(uploaded image)":esc(x.poster)}"></div><div class="row" style="margin-top:0"><button class="b" id="mup" type="button">📷 Upload from phone</button><input type="file" id="mf" accept="image/*" hidden></div>
 <div class="row"><button class="b pr" id="msv">Save</button>${nw?"":`<button class="b" id="mfp">Find poster again</button><button class="b" id="mdl">Delete</button>`}<button class="b" id="mcl">Close</button></div>`;
-$("mb").classList.add("on");const get=()=>({t:$("mt").value.trim(),type:$("my").value,pl:$("ml").value.trim()||"Other",st:$("ms").value,day:$("md2").value,link:$("mk").value.trim(),poster:$("mi").value.trim()});
+$("mb").classList.add("on");const get=()=>({t:$("mt").value.trim(),type:$("my").value,pl:$("ml").value.trim()||"Other",st:$("ms").value,day:$("md2").value,link:$("mk").value.trim(),poster:$("mi").value=="(uploaded image)"?(window._up||x.poster):$("mi").value.trim()});
+window._up=null;$("mup").onclick=()=>$("mf").click();$("mf").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const w=Math.min(360,im.width),h=Math.round(im.height*w/im.width),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);window._up=c.toDataURL("image/jpeg",.78);$("mi").value="(uploaded image)";toast("Image added — press Save")};im.src=URL.createObjectURL(f)};
 $("mcl").onclick=()=>$("mb").classList.remove("on");
 if(!nw){$("mp").onclick=()=>play({...x,...get()});$("mdl").onclick=()=>{if(confirm("Delete this title?")){D.splice(i,1);save();$("mb").classList.remove("on");render()}};
 $("mfp").onclick=async()=>{const g={...x,...get()};toast("Searching…");const u=await findPoster(g);if(u){$("mi").value=u;toast("Poster found — press Save")}else toast("No poster found — paste an image link instead")}}
@@ -110,10 +112,18 @@ if(nw){D.unshift(g);if(!g.poster)fillPosters()}else{const o=D[i];if(o.t!=g.t||o.
 $("mb").onclick=e=>{if(e.target.id=="mb")$("mb").classList.remove("on")};$("add").onclick=()=>openM(-1);
 $("pick").onclick=()=>{const L=D.map((x,i)=>i).filter(i=>D[i].st=="Plan to Watch"&&(fl=="All"||grp(D[i])==fl));if(!L.length){toast("Nothing left to pick");return}openM(L[Math.floor(Math.random()*L.length)])};
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
-$("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:"application/json"}));a.download="nightreel-backup.json";a.click()};
-$("imp").onclick=()=>$("file").click();$("file").onchange=e=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;D=d;save();render();fillPosters()}catch(x){toast("Invalid backup")}};r.readAsText(e.target.files[0])};
+async function shareFile(){
+const j=JSON.stringify({id:Date.now(),d:D}).replace(/</g,"\\u003c");
+let h=PRISTINE.replace(new RegExp("<scr"+"ipt id=\"snap\"[\\s\\S]*?<\\/scr"+"ipt>\\s*"),"");
+h=h.replace("<script>",()=>'<scr'+'ipt id="snap" type="application/json">'+j+'<\/script>\n<script>');
+const name="Nightreel-"+new Date().toISOString().slice(0,10)+".html",file=new File([h],name,{type:"text/html"});
+try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Nightreel"});return}}catch(e){if(e&&e.name=="AbortError")return}
+const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;a.click();toast("Saved "+name+" — send it to any device and open it")}
+$("exp").onclick=shareFile;
+$("imp").onclick=()=>$("file").click();$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{let d;const m=r.result.match(new RegExp("<scr"+"ipt id=\"snap\" type=\"application/json\">([\\s\\S]*?)<\\/scr"+"ipt>"));d=m?JSON.parse(m[1]).d:JSON.parse(r.result);if(!Array.isArray(d))throw 0;D=d;save();render();fillPosters();toast(d.length+" titles imported")}catch(x){toast("That file has no Nightreel list in it")}};r.readAsText(f)};
 $("fp").onclick=()=>{D.forEach(x=>delete x.nf);save();toast("Fetching posters…");fillPosters()};
 if(!D.some(x=>x.poster))D.forEach(x=>delete x.nf);
+(function(){const el=document.getElementById("snap");if(!el)return;try{const s=JSON.parse(el.textContent);if(localStorage.getItem("wv2snap")===String(s.id))return;if(confirm("This file carries a Nightreel list ("+s.d.length+" titles, saved "+new Date(s.id).toLocaleDateString()+"). Load it on this device? It replaces the current list."))D=s.d;localStorage.setItem("wv2snap",String(s.id))}catch(e){}})();
 save();render();fillPosters();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
